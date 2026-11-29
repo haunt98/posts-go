@@ -91,14 +91,13 @@
       </li>
       <li>A and B use same key.</li>
     </ul>
-    <div class="highlight highlight-source-mermaid">
-      <pre><span class="pl-k">sequenceDiagram</span>
-    <span class="pl-k">participant</span> <span class="pl-ent">alice</span>
-    <span class="pl-k">participant</span> <span class="pl-ent">bob</span>
+    <pre lang="mermaid"><code>sequenceDiagram
+    participant alice
+    participant bob
 
-    <span class="pl-ent">alice </span><span class="pl-k">-&gt;&gt;</span> <span class="pl-ent">bob</span><span class="pl-k">:</span> <span class="pl-s">send alice, mac(secret_key_alice, alice)</span>
-    <span class="pl-ent">bob </span><span class="pl-k">-&gt;&gt;</span> <span class="pl-ent">bob</span><span class="pl-k">:</span> <span class="pl-s">compare mac(secret_key_alice, alice) with mac(secret_key_bob, alice)</span></pre>
-    </div>
+    alice -&gt;&gt; bob: send alice, mac(secret_key_alice, alice)
+    bob -&gt;&gt; bob: compare mac(secret_key_alice, alice) with mac(secret_key_bob, alice)
+</code></pre>
     <ul>
       <li>
         Prevent forgery: without secret_key, can not generate MAC even if
@@ -117,16 +116,15 @@
       </li>
     </ul>
     <p>Constant time comparison:</p>
-    <div class="highlight highlight-source-go">
-      <pre><span class="pl-k">for</span> <span class="pl-s1">i</span> <span class="pl-c1">:=</span> <span class="pl-c1">0</span>; <span class="pl-s1">i</span> <span class="pl-c1">&lt;</span> <span class="pl-s1">len</span>(<span class="pl-s1">x</span>); <span class="pl-s1">i</span><span class="pl-c1">++</span> {
-    <span class="pl-c">// Use XOR instead of compare x[i] == y[i]</span>
-    <span class="pl-c">// If x[i] == y[i] -&gt; XOR is 1</span>
-    <span class="pl-c">// Otherwise XOR is 0</span>
-    <span class="pl-s1">v</span> <span class="pl-c1">|=</span> <span class="pl-s1">x</span>[<span class="pl-s1">i</span>] <span class="pl-c1">^</span> <span class="pl-s1">y</span>[<span class="pl-s1">i</span>]
+    <pre lang="go"><code>for i := 0; i &lt; len(x); i++ {
+    // Use XOR instead of compare x[i] == y[i]
+    // If x[i] == y[i] -&gt; XOR is 1
+    // Otherwise XOR is 0
+    v |= x[i] ^ y[i]
 }
 
-<span class="pl-c">// v == 1 means all XOR is 1 means x == y</span></pre>
-    </div>
+// v == 1 means all XOR is 1 means x == y
+</code></pre>
     <p>Use for:</p>
     <ul>
       <li>
@@ -134,18 +132,17 @@
         noticing
       </li>
     </ul>
-    <div class="highlight highlight-source-mermaid">
-      <pre><span class="pl-k">sequenceDiagram</span>
-    <span class="pl-k">participant</span> <span class="pl-ent">alice</span>
-    <span class="pl-k">participant</span> <span class="pl-ent">bob</span>
+    <pre lang="mermaid"><code>sequenceDiagram
+    participant alice
+    participant bob
 
-    <span class="pl-ent">alice </span><span class="pl-k">-&gt;&gt;</span> <span class="pl-ent">bob</span><span class="pl-k">:</span> <span class="pl-s">send username, password</span>
-    <span class="pl-ent">bob </span><span class="pl-k">--&gt;&gt;</span> <span class="pl-ent">alice</span><span class="pl-k">:</span> <span class="pl-s">return alice|mac(secret_key, alice)</span>
-    <span class="pl-ent">alice </span><span class="pl-k">-&gt;&gt;</span> <span class="pl-ent">bob</span><span class="pl-k">:</span> <span class="pl-s">send alice|mac(secret_key, alice)</span>
-    <span class="pl-ent">bob </span><span class="pl-k">--&gt;&gt;</span> <span class="pl-ent">alice</span><span class="pl-k">:</span> <span class="pl-s">return OK</span>
-    <span class="pl-ent">alice </span><span class="pl-k">-&gt;&gt;</span> <span class="pl-ent">bob</span><span class="pl-k">:</span> <span class="pl-s">send bob|mac(secret_key, alice)</span>
-    <span class="pl-ent">bob </span><span class="pl-k">--&gt;&gt;</span> <span class="pl-ent">alice</span><span class="pl-k">:</span> <span class="pl-s">return ERROR</span></pre>
-    </div>
+    alice -&gt;&gt; bob: send username, password
+    bob --&gt;&gt; alice: return alice|mac(secret_key, alice)
+    alice -&gt;&gt; bob: send alice|mac(secret_key, alice)
+    bob --&gt;&gt; alice: return OK
+    alice -&gt;&gt; bob: send bob|mac(secret_key, alice)
+    bob --&gt;&gt; alice: return ERROR
+</code></pre>
     <p><strong>HMAC</strong> is MAC using hash</p>
     <div class="markdown-heading">
       <h2 class="heading-element">AES (Advanced Encryption Standard)</h2>
@@ -195,9 +192,8 @@
       bytes but only have 9 bytes, should add 7 bytes padding. Just fill all
       padding bytes with padding length aka value <code>07</code>.
     </p>
-    <div class="highlight highlight-text-adblock">
-      <pre>XX XX XX XX XX XX XX XX XX 07 07 07 07 07 07 07</pre>
-    </div>
+    <pre lang="txt"><code>XX XX XX XX XX XX XX XX XX 07 07 07 07 07 07 07
+</code></pre>
     <p>
       So to know how much padding bytes should we remove -&gt; read last bytes
       (<code>07</code>) to know the length to remove trailing padding bytes.
@@ -301,18 +297,17 @@
         ><span aria-hidden="true" class="octicon octicon-link"></span
       ></a>
     </div>
-    <div class="highlight highlight-source-mermaid">
-      <pre><span class="pl-k">sequenceDiagram</span>
-    <span class="pl-k">participant</span> <span class="pl-ent">alice</span>
-    <span class="pl-k">participant</span> <span class="pl-ent">bob</span>
+    <pre lang="mermaid"><code>sequenceDiagram
+    participant alice
+    participant bob
 
-    <span class="pl-ent">alice </span><span class="pl-k">-&gt;&gt;</span> <span class="pl-ent">alice</span><span class="pl-k">:</span> <span class="pl-s">generate key pair: public_key, secret_key</span>
-    <span class="pl-ent">bob </span><span class="pl-k">-&gt;&gt;</span> <span class="pl-ent">bob</span><span class="pl-k">:</span> <span class="pl-s">generate key pair: public_key, secret_key</span>
-    <span class="pl-ent">alice </span><span class="pl-k">-&gt;&gt;</span> <span class="pl-ent">bob</span><span class="pl-k">:</span> <span class="pl-s">send public_key</span>
-    <span class="pl-ent">bob </span><span class="pl-k">-&gt;&gt;</span> <span class="pl-ent">alice</span><span class="pl-k">:</span> <span class="pl-s">send public_key</span>
-    <span class="pl-ent">alice </span><span class="pl-k">-&gt;&gt;</span> <span class="pl-ent">alice</span><span class="pl-k">:</span> <span class="pl-s">generate shared_secret(secret_key, bob_public_key)</span>
-    <span class="pl-ent">bob </span><span class="pl-k">-&gt;&gt;</span> <span class="pl-ent">bob</span><span class="pl-k">:</span> <span class="pl-s">generate shared_secret(secret_key, alice_public_key)</span></pre>
-    </div>
+    alice -&gt;&gt; alice: generate key pair: public_key, secret_key
+    bob -&gt;&gt; bob: generate key pair: public_key, secret_key
+    alice -&gt;&gt; bob: send public_key
+    bob -&gt;&gt; alice: send public_key
+    alice -&gt;&gt; alice: generate shared_secret(secret_key, bob_public_key)
+    bob -&gt;&gt; bob: generate shared_secret(secret_key, alice_public_key)
+</code></pre>
     <p>
       Prevent MITM (Man In The Middle) passive attack. If attacker can intercept
       public_key then it's over.
