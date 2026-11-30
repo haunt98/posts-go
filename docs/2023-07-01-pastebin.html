@@ -269,10 +269,7 @@ perl -ne <span class="pl-s"><span class="pl-pds">'</span>print if length($_) &gt
     UseKeychain yes</pre>
     </div>
     <div class="highlight highlight-source-shell">
-      <pre>ssh-keygen -t ed25519 -C <span class="pl-s"><span class="pl-pds">"</span>your_email@example.com<span class="pl-pds">"</span></span>
-
-<span class="pl-c1">eval</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-s"><span class="pl-pds">$(</span>ssh-agent -s<span class="pl-pds">)</span></span><span class="pl-pds">"</span></span>
-ssh-add --apple-use-keychain <span class="pl-k">~</span>/.ssh/id_ed25519</pre>
+      <pre>ssh-keygen -t ed25519 -C <span class="pl-s"><span class="pl-pds">"</span>your_email@example.com<span class="pl-pds">"</span></span></pre>
     </div>
     <div class="markdown-heading">
       <h2 class="heading-element">git</h2>
