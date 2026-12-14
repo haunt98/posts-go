@@ -570,9 +570,9 @@ initrd /initramfs-linux.img
 <span class="pl-c">#</span>
 <span class="pl-c"># Acer Nitro AN515-45</span>
 <span class="pl-c"># https://wiki.archlinux.org/title/backlight#Kernel_command-line_options</span>
-<span class="pl-c"># acpi_backlight=vendor</span>
+<span class="pl-c"># acpi_backlight=video</span>
 <span class="pl-c">#</span>
-options root="LABEL=ROOT" rw quiet loglevel=3 nowatchdog module_blacklist=iTCO_wdt,sp5100_tco ipv6.disable=1 init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1</pre>
+options root="LABEL=ROOT" rw quiet loglevel=3 nowatchdog module_blacklist=iTCO_wdt,sp5100_tco ipv6.disable=1 init_on_free=1 page_alloc.shuffle=1</pre>
     </div>
     <div class="markdown-heading">
       <h2 class="heading-element">
@@ -758,7 +758,7 @@ systemctl <span class="pl-c1">enable</span> paccache.timer</pre>
     </div>
     <div class="highlight highlight-source-shell">
       <pre>
-pacman -Syu pipewire wireplumber \
+pacman -Syu pipewire pipewire-audio wireplumber \
 	pipewire-alsa pipewire-pulse</pre>
     </div>
     <p>
@@ -843,23 +843,6 @@ SystemMaxUse=50M</pre>
       <pre>[<span class="pl-ii">Coredump</span>]
 Storage=none
 ProcessSizeMax=0</pre>
-    </div>
-    <ul>
-      <li>
-        <a
-          href="https://wiki.archlinux.org/title/Ext4#Enabling_fast_commit"
-          rel="nofollow"
-          >Ext4/Enabling fast_commit</a
-        >
-      </li>
-      <li>
-        <a href="https://lwn.net/Articles/842385/" rel="nofollow"
-          >Fast commits for ext4</a
-        >
-      </li>
-    </ul>
-    <div class="highlight highlight-source-shell">
-      <pre>tune2fs -O fast_commit /dev/partition</pre>
     </div>
     <p>
       See

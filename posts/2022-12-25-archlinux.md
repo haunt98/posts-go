@@ -264,9 +264,9 @@ initrd /initramfs-linux.img
 #
 # Acer Nitro AN515-45
 # https://wiki.archlinux.org/title/backlight#Kernel_command-line_options
-# acpi_backlight=vendor
+# acpi_backlight=video
 #
-options root="LABEL=ROOT" rw quiet loglevel=3 nowatchdog module_blacklist=iTCO_wdt,sp5100_tco ipv6.disable=1 init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1
+options root="LABEL=ROOT" rw quiet loglevel=3 nowatchdog module_blacklist=iTCO_wdt,sp5100_tco ipv6.disable=1 init_on_free=1 page_alloc.shuffle=1
 ```
 
 ## [General recommendations](https://wiki.archlinux.org/title/General_recommendations)
@@ -336,7 +336,7 @@ systemctl enable paccache.timer
 ### [Pipewire](https://wiki.archlinux.org/title/PipeWire)
 
 ```sh
-pacman -Syu pipewire wireplumber \
+pacman -Syu pipewire pipewire-audio wireplumber \
 	pipewire-alsa pipewire-pulse
 ```
 
@@ -370,13 +370,6 @@ Edit `/etc/systemd/coredump.conf.d/custom.conf` then restart:
 [Coredump]
 Storage=none
 ProcessSizeMax=0
-```
-
-- [Ext4/Enabling fast_commit](https://wiki.archlinux.org/title/Ext4#Enabling_fast_commit)
-- [Fast commits for ext4](https://lwn.net/Articles/842385/)
-
-```sh
-tune2fs -O fast_commit /dev/partition
 ```
 
 See [Solid state drive/Periodic TRIM](https://wiki.archlinux.org/title/Solid_state_drive#Periodic_TRIM):
