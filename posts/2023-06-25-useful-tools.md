@@ -38,6 +38,8 @@ For fun
 
 - https://github.com/qpdf/qpdf
 - https://github.com/fastfetch-cli/fastfetch
+- https://github.com/ClementTsang/bottom
+- https://github.com/BIRSAx2/mdcat
 
 - https://github.com/Genymobile/scrcpy
 - https://github.com/Genymobile/gnirehtet
@@ -107,6 +109,8 @@ Misc
 - https://github.com/antonmedv/fx
 - https://github.com/josephburnett/jd
 - https://github.com/medialab/xan
+- https://github.com/gitleaks/gitleaks
+- https://github.com/betterleaks/betterleaks
 - https://github.com/cli/cli
     - `gh config set telemetry disabled`
 - https://gitlab.com/gitlab-org/cli
