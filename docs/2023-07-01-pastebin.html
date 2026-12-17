@@ -526,19 +526,25 @@ exiftool <span class="pl-s"><span class="pl-pds">"</span>-FileName&lt;FileModify
     </div>
     <div class="highlight highlight-source-shell">
       <pre><span class="pl-c"><span class="pl-c">#</span> If dry run, remove --exec</span>
+
+<span class="pl-c"><span class="pl-c">#</span> Rename to 00, 01, 02, ...</span>
+<span class="pl-c"><span class="pl-c">#</span> Example: IMG_1234.jpg -&gt; 00.jpg</span>
+f2 --replace <span class="pl-s"><span class="pl-pds">'</span>{0%02d}<span class="pl-pds">'</span></span> --ignore-ext --exec
+
+<span class="pl-c"><span class="pl-c">#</span> Example: IMG_1234.jpg -&gt; 20230701_123456.jpg</span>
 f2 --replace <span class="pl-s"><span class="pl-pds">"</span>{mtime.YYYY}{mtime.MM}{mtime.DD}_{mtime.H}{mtime.mm}{mtime.ss}{ext}<span class="pl-pds">"</span></span> --exec
 
 <span class="pl-c"><span class="pl-c">#</span> Include hash md5</span>
+<span class="pl-c"><span class="pl-c">#</span> Example: IMG_1234.jpg -&gt; 20230701_123456_d41d8cd98f00b204e9800998ecf8427e.jpg</span>
 f2 --replace <span class="pl-s"><span class="pl-pds">"</span>{mtime.YYYY}{mtime.MM}{mtime.DD}_{mtime.H}{mtime.mm}{mtime.ss}_{hash.md5}{ext}<span class="pl-pds">"</span></span> --exec
 
 <span class="pl-c"><span class="pl-c">#</span> Include ImageSize (require exiftool)</span>
+<span class="pl-c"><span class="pl-c">#</span> Example: IMG_1234.jpg -&gt; 20230701_123456_1920x1080_d41d8cd98f00b204e9800998ecf8427e.jpg</span>
 f2 --replace <span class="pl-s"><span class="pl-pds">"</span>{mtime.YYYY}{mtime.MM}{mtime.DD}_{mtime.H}{mtime.mm}{mtime.ss}_{xt.ImageSize}_{hash.md5}{ext}<span class="pl-pds">"</span></span> --exec
 
 <span class="pl-c"><span class="pl-c">#</span> Not include time</span>
-f2 --exclude=<span class="pl-s"><span class="pl-pds">"</span>\d+x\d+_[a-z\d]{32}<span class="pl-pds">"</span></span> --sort=mtime --replace <span class="pl-s"><span class="pl-pds">"</span>{xt.ImageSize}_{hash.md5}{ext}<span class="pl-pds">"</span></span> --exec
-
-<span class="pl-c"><span class="pl-c">#</span> Remove space in directory</span>
-f2 --find <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span> --replace <span class="pl-s"><span class="pl-pds">"</span>_<span class="pl-pds">"</span></span> --string-mode --only-dir --exec</pre>
+<span class="pl-c"><span class="pl-c">#</span> Example: IMG_1234.jpg -&gt; 1920x1080_d41d8cd98f00b204e9800998ecf8427e.jpg</span>
+f2 --exclude=<span class="pl-s"><span class="pl-pds">"</span>\d+x\d+_[a-z\d]{32}<span class="pl-pds">"</span></span> --sort=mtime --replace <span class="pl-s"><span class="pl-pds">"</span>{xt.ImageSize}_{hash.md5}{ext}<span class="pl-pds">"</span></span> --exec</pre>
     </div>
     <div class="markdown-heading">
       <h2 class="heading-element">
