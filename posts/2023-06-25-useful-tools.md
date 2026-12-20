@@ -35,6 +35,7 @@ For fun
 - https://github.com/libvips/libvips
 - https://github.com/libjxl/libjxl
 - https://github.com/exiftool/exiftool
+- https://github.com/HandBrake/HandBrake
 
 - https://github.com/qpdf/qpdf
 - https://github.com/fastfetch-cli/fastfetch
@@ -51,6 +52,8 @@ For fun
 
 - https://github.com/ghostty-org/ghostty
 - https://github.com/kovidgoyal/kitty
+- https://www.superlogical.com/rex
+    - `rex skill setup`
 - https://transmissionbt.com/
 - https://github.com/localsend/localsend
 
