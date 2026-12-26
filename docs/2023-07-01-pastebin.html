@@ -562,6 +562,44 @@ f2 --exclude=<span class="pl-s"><span class="pl-pds">"</span>\d+x\d+_[a-z\d]{32}
       <pre><span class="pl-c"><span class="pl-c">#</span> Decrypt</span>
 qpdf --password=password --decrypt --replace-input input.pdf</pre>
     </div>
+    <div class="markdown-heading">
+      <h2 class="heading-element">
+        <a href="https://github.com/instaloader/instaloader">Instaloader</a>
+      </h2>
+      <a
+        id="user-content-instaloader"
+        class="anchor"
+        aria-label="Permalink: Instaloader"
+        href="#instaloader"
+        ><span aria-hidden="true" class="octicon octicon-link"></span
+      ></a>
+    </div>
+    <div class="highlight highlight-source-shell">
+      <pre>instaloader --latest-stamps -- user</pre>
+    </div>
+    <div class="markdown-heading">
+      <h2 class="heading-element">
+        <a href="https://github.com/mikf/gallery-dl">gallery-dl</a>
+      </h2>
+      <a
+        id="user-content-gallery-dl"
+        class="anchor"
+        aria-label="Permalink: gallery-dl"
+        href="#gallery-dl"
+        ><span aria-hidden="true" class="octicon octicon-link"></span
+      ></a>
+    </div>
+    <p><code>~/.config/gallery-dl/config.json</code>:</p>
+    <div class="highlight highlight-source-json">
+      <pre>{
+    <span class="pl-ent">"extractor"</span>: {
+        <span class="pl-ent">"archive"</span>: <span class="pl-s"><span class="pl-pds">"</span>~/.config/gallery-dl/archive.sqlite3<span class="pl-pds">"</span></span>
+    }
+}</pre>
+    </div>
+    <div class="highlight highlight-source-shell">
+      <pre>gallery-dl https://www.tiktok.com/@user</pre>
+    </div>
 
     <div>
       <br />Source code is available on
