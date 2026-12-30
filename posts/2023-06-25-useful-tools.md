@@ -68,8 +68,6 @@ macOS
     - `sudo ln -s /dev/null /private/var/log/karabiner/core_service.log`
     - `sudo ln -s /dev/null /private/var/log/karabiner/virtual_hid_device_service.log`
 - https://github.com/rxhanson/Rectangle
-- https://github.com/waydabber/BetterDisplay
-    - https://github.com/waydabber/BetterDisplay/wiki/Fully-scalable-HiDPI-desktop#notes-and-troubleshooting
 - https://github.com/iina/iina
 - https://github.com/objective-see/KnockKnock
 - https://github.com/crystalidea/macs-fan-control
